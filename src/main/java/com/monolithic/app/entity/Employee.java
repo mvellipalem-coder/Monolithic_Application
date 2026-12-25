@@ -1,7 +1,7 @@
 package com.monolithic.app.entity;
 
 import jakarta.persistence.*;
-import lombok.*;
+
 
 @Entity
 @Table(name = "employees")
@@ -67,8 +67,5 @@ public class Employee {
 
 	public void setExperience(Integer experience) {
 		this.experience = experience;
-	}
-    
-    
-    
+	} 
 }
