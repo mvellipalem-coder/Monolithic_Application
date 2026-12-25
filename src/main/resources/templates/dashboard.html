@@ -1,0 +1,120 @@
+```html
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>EMS Dashboard</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 600px;
+            margin: 80px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #ccc;
+        }
+
+        h2 {
+            color: #333;
+        }
+
+        .details {
+            margin: 20px 0;
+            line-height: 2;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 20px;
+            margin: 8px 5px 8px 0;
+            background-color: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .btn:hover {
+            background-color: #0056b3;
+        }
+
+        .logout {
+            background-color: #dc3545;
+        }
+
+        .logout:hover {
+            background-color: #a71d2a;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>Welcome to Employee Management System!</h2>
+
+		<h3>
+		    Logged in as:
+		    <span th:text="${role}"></span>
+		</h3>
+
+		<h3>User Details</h3>
+
+		<p>
+		    User ID:
+		    <span th:text="${userId}"></span>
+		</p>
+
+		<p>
+		    Username:
+		    <span th:text="${username}"></span>
+		</p>
+
+		<p>
+		    Role:
+		    <span th:text="${role}"></span>
+		</p>
+        <hr>
+
+        <h3>EMS Services</h3>
+
+        <!-- Existing Employee Management -->
+        <a th:href="@{/employees}" class="btn">
+            Employee Management System
+        </a>
+
+        <!-- New Attendance Management -->
+        <a th:href="@{/attendance}" class="btn">
+            Attendance Management
+        </a>
+
+        <br><br>
+
+        <!-- Logout -->
+        <form th:action="@{/logout}" method="post">
+
+            <button type="submit" class="btn logout">
+                Logout
+            </button>
+
+        </form>
+
+    </div>
+
+</body>
+
+</html>
+```

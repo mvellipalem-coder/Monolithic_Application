@@ -1,0 +1,215 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Attendance Management</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #eef2f7;
+            margin: 30px;
+            color: #1f2937;
+        }
+
+        .wrap {
+            max-width: 1100px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        a, button {
+            padding: 9px 14px;
+            border: 0;
+            border-radius: 5px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        input, select {
+            padding: 8px;
+            margin: 5px;
+            border: 1px solid #cbd5e1;
+            border-radius: 5px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+
+        .success { color: green; }
+        .error { color: #b91c1c; }
+
+        .panel {
+            background: #f8fafc;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+
+        .field {
+            display: inline-block;
+            margin: 8px;
+        }
+
+        .field label {
+            display: block;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="wrap">
+
+    <h2>Attendance Management</h2>
+
+    <a th:href="@{/dashboard}">Back to Dashboard</a>
+
+    <p class="success"
+       th:if="${success}"
+       th:text="${success}"></p>
+
+    <p class="error"
+       th:if="${error}"
+       th:text="${error}"></p>
+
+    <!-- ADMIN ONLY -->
+    <div class="panel" th:if="${isAdmin}">
+
+        <h3>Mark / Update Attendance</h3>
+
+        <form th:action="@{/attendance/mark}" method="post">
+
+            <div class="field">
+                <label>Employee</label>
+
+                <select name="employeeId" required>
+                    <option value="">Select Employee</option>
+
+                    <option th:each="e : ${employees}"
+                            th:value="${e.id}"
+                            th:text="${e.name + ' (' + e.email + ')'}">
+                    </option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Date</label>
+
+                <input type="date"
+                       name="attendanceDate"
+                       required
+                       th:value="${today}">
+            </div>
+
+            <div class="field">
+                <label>Check In</label>
+                <input type="time" name="checkIn">
+            </div>
+
+            <div class="field">
+                <label>Check Out</label>
+                <input type="time" name="checkOut">
+            </div>
+
+            <div class="field">
+                <label>Status</label>
+
+                <select name="status" required>
+                    <option th:each="s : ${statuses}"
+                            th:value="${s}"
+                            th:text="${s}">
+                    </option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Remarks</label>
+                <input type="text"
+                       name="remarks"
+                       placeholder="Enter remarks">
+            </div>
+
+            <br><br>
+
+            <button type="submit">Save Attendance</button>
+
+        </form>
+
+    </div>
+
+    <!-- BOTH ADMIN AND USER CAN VIEW ALL RECORDS -->
+    <h3>All Employee Attendance Details</h3>
+
+    <table>
+
+        <thead>
+        <tr>
+            <th>Employee</th>
+            <th>Date</th>
+            <th>Check In</th>
+            <th>Check Out</th>
+            <th>Status</th>
+            <th>Remarks</th>
+            <th th:if="${isAdmin}">Action</th>
+        </tr>
+        </thead>
+
+        <tbody>
+
+        <tr th:each="a : ${records}">
+
+            <td th:text="${a.employee.name}"></td>
+
+            <td th:text="${a.attendanceDate}"></td>
+
+            <td th:text="${a.checkIn != null ? a.checkIn : '-'}"></td>
+
+            <td th:text="${a.checkOut != null ? a.checkOut : '-'}"></td>
+
+            <td th:text="${a.status}"></td>
+
+            <td th:text="${a.remarks}"></td>
+
+            <!-- ADMIN ONLY DELETE -->
+            <td th:if="${isAdmin}">
+
+                <form th:action="@{/attendance/delete/{id}(id=${a.id})}"
+                      method="post"
+                      onsubmit="return confirm('Delete this attendance record?')">
+
+                    <button type="submit">Delete</button>
+
+                </form>
+
+            </td>
+
+        </tr>
+
+        <tr th:if="${#lists.isEmpty(records)}">
+            <td colspan="7">No attendance records found.</td>
+        </tr>
+
+        </tbody>
+
+    </table>
+
+</div>
+
+</body>
+</html>

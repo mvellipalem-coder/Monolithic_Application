@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Employee Form</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #eef2f7;
+            padding: 40px;
+        }
+
+        .form-box {
+            background: white;
+            padding: 30px;
+            width: 400px;
+            margin: auto;
+            border-radius: 10px;
+        }
+
+        input, button {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            box-sizing: border-box;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="form-box">
+
+    <h2 th:text="${employee.id == null ?
+        'Add Employee' : 'Update Employee'}"></h2>
+
+		<form th:object="${employee}"
+		th:action="${employee.id == null ?
+		    '/employees/save' :
+		    '/employees/update/' + employee.id}"
+		th:method="${employee.id == null ? 'post' : 'put'}">
+
+		<input type="text" th:field="*{name}"
+		       placeholder="Employee Name" required>
+
+		<input type="email" th:field="*{email}"
+		       placeholder="Email" required>
+
+		<input type="text" th:field="*{department}"
+		       placeholder="Department" required>
+
+		<input type="number" step="0.01" th:field="*{salary}"
+		       placeholder="Salary" required>
+
+		<input type="number" th:field="*{experience}"
+		       placeholder="Experience" required>
+
+        <button type="submit">Save Employee</button>
+
+    </form>
+
+    <a th:href="@{/employees}">Back</a>
+
+</div>
+
+</body>
+</html>
