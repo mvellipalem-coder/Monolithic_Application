@@ -1,0 +1,19 @@
+What is Monolithic Architecture?
+Monolithic architecture means building one application as a single deployable unit.
+All modules are developed, packaged, and deployed together.
+It usually contains UI, business logic, security, and database access in one project.
+Components communicate directly through method calls instead of APIs.
+It is easier to develop and deploy for small applications.
+Scaling, testing, or updating individual features becomes difficult as the project grows.
+This project follows monolithic architecture using Spring Boot.
+
+
+Explanation of Your Project
+It is an Employee and Attendance Management application.
+Spring Boot applications start from MonoLithicArchitectureApplication.java.
+Users log in with Spring Security and are assigned ADMIN or USER roles.
+The controller classes handle employee, attendance, and login requests.
+The service classes contain employee and attendance business logic.
+JPA entities represent users, roles, employees, and attendance records.
+MySQL stores application data through Spring Data JPA repositories.
+Thymeleaf templates provide the login, dashboard, employee, and attendance pages.
